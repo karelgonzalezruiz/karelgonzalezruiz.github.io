@@ -27,7 +27,7 @@
       rel="stylesheet"
     >
     <link rel="icon" type="image/png" href="img/logo-light.png">
-    <link rel="stylesheet" href="css/styles.css?v=20260621b">
+    <link rel="stylesheet" href="css/styles.css?v=20260809a">
   </head>
   <body>
     <script>
@@ -47,6 +47,14 @@
           <img class="logo-img logo-img--light" src="img/logo-light.png" alt="Avatar de Karel González" width="46" height="46">
           <img class="logo-img logo-img--dark" src="img/logo-dark.png" alt="" width="46" height="46" aria-hidden="true">
         </button>
+        <nav class="section-nav" aria-label="Índice del portafolio">
+          <a href="#sobre-mi" data-section-link>Sobre mí</a>
+          <a href="#habilidades" data-section-link>Habilidades</a>
+          <a href="#formacion" data-section-link>Formación</a>
+          <a href="#certificaciones" data-section-link>Certificaciones</a>
+          <a href="#proyectos" data-section-link>Proyectos</a>
+          <a href="#cv" data-section-link>CV</a>
+        </nav>
         <button class="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__text">Modo oscuro</span>
@@ -133,39 +141,76 @@
 
       <!-- CERTIFICATIONS -->
       <section class="section reveal" id="certificaciones" aria-labelledby="cert-title">
-        <div class="wrap narrow center">
-          <p class="kicker">Certificación</p>
-          <h2 id="cert-title">Credencial verificada.</h2>
-          <article class="card cert-card">
-            <img
-              class="cert-badge"
-              src="img/aws-badge.png"
-              alt="Insignia AWS Academy Graduate — Data Engineering"
-              loading="lazy"
-            >
-            <div class="cert-meta">
-              <h3>AWS Academy Graduate — Data Engineering</h3>
-              <p class="muted">AWS Academy · 2026</p>
-              <div class="cert-actions">
-                <a
-                  class="btn btn--solid"
-                  href="https://www.credly.com/badges/d2ea39f5-5790-429f-87a0-581896b690d8/public_url"
-                  target="_blank"
-                  rel="noreferrer"
-                >Ver credencial</a>
-                <a
-                  class="btn btn--ghost"
-                  href="certificado-aws.html"
-                >Ver certificado</a>
-                <a
-                  class="btn btn--ghost"
-                  href="docs/CertificadoAWS-Karel-Gonzalez.pdf"
-                  download="CertificadoAWS-Karel-Gonzalez.pdf"
-                  data-download
-                >Descargar certificado</a>
+        <div class="wrap center">
+          <p class="kicker">Certificaciones</p>
+          <h2 id="cert-title">Credenciales verificadas.</h2>
+          <div class="certifications-grid">
+            <article class="card cert-card">
+              <img
+                class="cert-badge"
+                src="img/aws-badge.png"
+                alt="Insignia AWS Academy Graduate — Data Engineering"
+                width="110"
+                height="110"
+                loading="lazy"
+              >
+              <div class="cert-meta">
+                <h3>AWS Academy Graduate — Data Engineering</h3>
+                <p class="muted">AWS Academy · 2026</p>
+                <div class="cert-actions">
+                  <a
+                    class="btn btn--solid"
+                    href="https://www.credly.com/badges/d2ea39f5-5790-429f-87a0-581896b690d8/public_url"
+                    target="_blank"
+                    rel="noreferrer"
+                  >Ver credencial</a>
+                  <a
+                    class="btn btn--ghost"
+                    href="certificado-aws.html"
+                  >Ver certificado</a>
+                  <a
+                    class="btn btn--ghost"
+                    href="docs/CertificadoAWS-Karel-Gonzalez.pdf"
+                    download="CertificadoAWS-Karel-Gonzalez.pdf"
+                    data-download
+                  >Descargar certificado</a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+            <article class="card cert-card">
+              <img
+                class="cert-badge"
+                src="img/aws-cloud-architecting-badge.png"
+                alt="Insignia AWS Academy Graduate — Cloud Architecting"
+                width="110"
+                height="110"
+                loading="lazy"
+              >
+              <div class="cert-meta">
+                <h3>AWS Academy Graduate — Cloud Architecting</h3>
+                <p class="muted">AWS Academy · 2026</p>
+                <div class="cert-actions">
+                  <a
+                    class="btn btn--solid"
+                    href="https://www.credly.com/badges/8faf2d04-4981-469d-915d-e3c4ec4ef564/public_url"
+                    target="_blank"
+                    rel="noreferrer"
+                  >Ver credencial</a>
+                  <a
+                    class="btn btn--ghost"
+                    href="certificado-aws-cloud-architecting.html"
+                  >Ver certificado</a>
+                  <a
+                    class="btn btn--ghost"
+                    href="docs/CertificadoAWS-Cloud-Architecting-Karel-Gonzalez.pdf"
+                    download="CertificadoAWS-Cloud-Architecting-Karel-Gonzalez.pdf"
+                    data-download
+                  >Descargar certificado</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -324,6 +369,6 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=20260621b"></script>
+    <script src="js/main.js?v=20260809a"></script>
   </body>
 </html>

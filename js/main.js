@@ -23,6 +23,45 @@ themeToggle.addEventListener("click", () => {
   applyTheme(next);
 });
 
+/* ---------- Índice fijo: sección activa ---------- */
+const sectionLinks = [...document.querySelectorAll("[data-section-link]")];
+const sectionNav = document.querySelector(".section-nav");
+
+if (sectionLinks.length && "IntersectionObserver" in window) {
+  const sections = sectionLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function setActiveSection(sectionId) {
+    sectionLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${sectionId}`;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+        const targetLeft = link.offsetLeft - (sectionNav.clientWidth - link.offsetWidth) / 2;
+        sectionNav.scrollTo({
+          left: targetLeft,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    },
+    { rootMargin: "-30% 0px -55%", threshold: [0, 0.15, 0.4] }
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
 /* ---------- Logo → scroll to top (solo cuando es botón, no enlace) ---------- */
 if (logoButton && logoButton.tagName === "BUTTON") {
   logoButton.addEventListener("click", () => {

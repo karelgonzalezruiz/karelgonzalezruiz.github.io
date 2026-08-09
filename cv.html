@@ -148,10 +148,13 @@
       .langs b { font-family: var(--font-head); font-weight: 600; }
 
       @media print {
-        body { background: #fff; }
+        body { background: #fff; font-size: 10pt; line-height: 1.42; }
         .toolbar { display: none; }
         .page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
-        @page { size: A4; margin: 14mm; }
+        header.cv-head { padding-bottom: 0.8rem; }
+        section.block { margin-top: 1rem; }
+        .entry { margin-bottom: 0.55rem; }
+        @page { size: A4; margin: 12mm; }
       }
     </style>
   </head>
@@ -262,10 +265,16 @@
       </section>
 
       <section class="block">
-        <h2 class="block-title">Certificación</h2>
+        <h2 class="block-title">Certificaciones</h2>
         <div class="entry">
           <div class="entry-head">
             <span class="entry-title">AWS Academy Graduate — Data Engineering</span>
+            <span class="entry-meta">AWS Academy · 2026</span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">AWS Academy Graduate — Cloud Architecting</span>
             <span class="entry-meta">AWS Academy · 2026</span>
           </div>
         </div>

@@ -28,7 +28,7 @@ sobre cada detalle y que la identidad visual saliera de mi propio código.
 - **Sobre mí** — cómo trabajo y qué me mueve como desarrollador.
 - **Tecnologías** — el stack que de verdad uso en mis proyectos.
 - **Formación** — Ingeniería en Computación en la UEES.
-- **Certificación** — AWS Academy Graduate en Data Engineering, verificable en Credly.
+- **Certificaciones** — AWS Academy Graduate en Data Engineering y Cloud Architecting, verificables en Credly.
 - **Proyectos** — una selección de trabajo real, con capturas y enlaces.
 - **Catálogo** — los mismos proyectos agrupados por materia (Base de Datos II, Sistemas
   Distribuidos y Lenguajes de Programación).
@@ -40,6 +40,7 @@ sobre cada detalle y que la identidad visual saliera de mi propio código.
 
 - **CV** — `docs/CV-Karel-Gonzalez.pdf`
 - **Certificado AWS Academy Data Engineering** — `docs/CertificadoAWS-Karel-Gonzalez.pdf`
+- **Certificado AWS Academy Cloud Architecting** — `docs/CertificadoAWS-Cloud-Architecting-Karel-Gonzalez.pdf`
 
 ---
 
