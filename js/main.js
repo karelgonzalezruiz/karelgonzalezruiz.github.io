@@ -27,10 +27,18 @@ themeToggle.addEventListener("click", () => {
 const sectionLinks = [...document.querySelectorAll("[data-section-link]")];
 const sectionNav = document.querySelector(".section-nav");
 
-if (sectionLinks.length && "IntersectionObserver" in window) {
+if (
+  sectionLinks.length &&
+  sectionNav &&
+  typeof window.findActiveSectionId === "function" &&
+  typeof window.getSectionTriggerLine === "function"
+) {
   const sections = sectionLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
+  const siteHeader = document.querySelector(".site-header");
+  let activeSectionId;
+  let sectionUpdateQueued = false;
 
   function setActiveSection(sectionId) {
     sectionLinks.forEach((link) => {
@@ -49,17 +57,42 @@ if (sectionLinks.length && "IntersectionObserver" in window) {
     });
   }
 
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    },
-    { rootMargin: "-30% 0px -55%", threshold: [0, 0.15, 0.4] }
-  );
+  function updateActiveSection() {
+    const headerBottom = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
+    const scrollMarginTop = sections[0]
+      ? getComputedStyle(sections[0]).scrollMarginTop
+      : "0px";
+    const triggerLine = window.getSectionTriggerLine(headerBottom, scrollMarginTop);
+    const positions = sections.map((section) => ({
+      id: section.id,
+      top: section.getBoundingClientRect().top,
+    }));
+    const isAtPageEnd =
+      window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const nextSectionId = window.findActiveSectionId(
+      positions,
+      triggerLine,
+      isAtPageEnd
+    );
 
-  sections.forEach((section) => sectionObserver.observe(section));
+    if (nextSectionId !== activeSectionId) {
+      activeSectionId = nextSectionId;
+      setActiveSection(nextSectionId);
+    }
+
+    sectionUpdateQueued = false;
+  }
+
+  function queueSectionUpdate() {
+    if (sectionUpdateQueued) return;
+    sectionUpdateQueued = true;
+    requestAnimationFrame(updateActiveSection);
+  }
+
+  window.addEventListener("scroll", queueSectionUpdate, { passive: true });
+  window.addEventListener("resize", queueSectionUpdate);
+  updateActiveSection();
 }
 
 /* ---------- Logo → scroll to top (solo cuando es botón, no enlace) ---------- */
