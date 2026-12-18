@@ -39,7 +39,7 @@ publica los archivos tal como están en la rama `main`.
 │   ├── proyectos/       portadas de los proyectos
 │   ├── documentos/      imagen del CV y de cada certificado
 │   ├── insignias/       insignias de AWS Academy
-│   └── marca/           logo, icono e imagen para compartir
+│   └── marca/           logo e icono de la pestaña
 └── docs/                CV y certificados en PDF
 ```
 
