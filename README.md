@@ -1,62 +1,115 @@
-# Karel González — Portafolio
+# Portafolio de Karel González Ruíz
 
-Mi portafolio personal, donde reúno en un solo lugar quién soy, las tecnologías con las que trabajo,
-mi formación, mis proyectos y mi CV.
+Sitio personal con mi experiencia, mis proyectos, mis certificaciones y mi CV.
 
-🔗 **[karelgonzalezruiz.github.io](https://karelgonzalezruiz.github.io/)**
+**[karelgonzalezruiz.github.io](https://karelgonzalezruiz.github.io/)**
 
----
+Está hecho con HTML, CSS y JavaScript, sin frameworks ni dependencias que instalar. GitHub Pages
+publica los archivos tal como están en la rama `main`.
 
-## La idea detrás del diseño
+## Páginas
 
-Quería un portafolio que se sintiera **mío** y no una plantilla más. Por eso me fui por algo
-**limpio, centrado y directo**: todo el contenido cae en una columna central, con mucho aire, una
-tipografía cuidada y un solo color de acento. La intención es que cualquiera pueda recorrerlo de
-arriba a abajo y entender en un minuto qué hago, sin perderse entre adornos.
+| Página | Qué muestra |
+|---|---|
+| `index.html` | Presentación, experiencia, cuatro proyectos, logro, certificaciones, carpetas por materia, habilidades, formación y contacto |
+| `catalogo.html` | Los ocho proyectos, ordenados en cinco materias |
+| `visor.html` | El CV y los cuatro certificados de AWS |
 
-Tiene **modo claro y modo oscuro** porque no todos miran una pantalla igual: hay quien prefiere el
-fondo claro y nítido, y quien agradece el oscuro de noche o por comodidad visual. El sitio recuerda
-tu elección, así que la próxima vez lo abres como te gusta.
+### Cómo se conectan
 
-Lo construí con **HTML, CSS y JavaScript puro**, sin frameworks, porque quería tener control total
-sobre cada detalle y que la identidad visual saliera de mi propio código.
+- Las carpetas de la portada llevan a su materia dentro del catálogo, por ejemplo
+  `catalogo.html#sistemas-distribuidos`.
+- El visor es una sola página para todos los documentos. El parámetro `doc` indica cuál abrir:
+  `visor.html?doc=cv` o `visor.html?doc=cloud-developing`. Si el navegador no puede mostrar un PDF
+  dentro de la página, ofrece abrirlo aparte.
 
----
+## Estructura
 
-## Qué vas a encontrar
+```text
+.
+├── index.html
+├── catalogo.html
+├── visor.html
+├── css/
+│   └── styles.css       estilos de las tres páginas
+├── js/
+│   └── main.js          comportamiento de las tres páginas
+├── img/
+│   ├── proyectos/       capturas de los proyectos
+│   ├── insignias/       insignias de AWS Academy
+│   └── marca/           logo, icono, vista del CV e imagen para compartir
+└── docs/                CV y certificados en PDF
+```
 
-- **Sobre mí** — cómo trabajo y qué me mueve como desarrollador.
-- **Tecnologías** — el stack que de verdad uso en mis proyectos.
-- **Formación** — Ingeniería en Computación en la UEES.
-- **Certificaciones** — AWS Academy Graduate en Data Engineering y Cloud Architecting, verificables en Credly.
-- **Proyectos** — una selección de trabajo real, con capturas y enlaces.
-- **Catálogo** — los mismos proyectos agrupados por materia (Base de Datos II, Sistemas
-  Distribuidos y Lenguajes de Programación).
-- **CV** — para ver en línea o descargar.
+## Cómo funciona
 
----
+### Diseño
 
-## Documentos incluidos
+Los colores, sombras, radios y la curva de animación son variables al inicio de `styles.css`. La
+paleta es blanca, con azul como color principal y naranja para lo que debe destacar. El modo oscuro
+cambia los valores de esas mismas variables con la clase `oscuro`.
 
-- **CV** — `docs/CV-Karel-Gonzalez.pdf`
-- **Certificado AWS Academy Data Engineering** — `docs/CertificadoAWS-Karel-Gonzalez.pdf`
-- **Certificado AWS Academy Cloud Architecting** — `docs/CertificadoAWS-Cloud-Architecting-Karel-Gonzalez.pdf`
+El efecto de cristal (clase `vidrio`) usa `backdrop-filter`, que desenfoca lo que hay detrás. Por eso
+las secciones de certificaciones y materias tienen manchas de color en el fondo.
 
----
+### Tema claro y oscuro
 
-## Proyectos destacados
+Un script corto en el `<head>` aplica el tema antes de pintar la página, para que no parpadee. La
+primera vez usa la preferencia del sistema. Al pulsar el botón, la elección se guarda en
+`localStorage`.
 
-- **Enreach** — Data Warehouse y dashboard de Business Intelligence para analítica de
-  telecomunicaciones.
-- **Refugio de los Campeones** — un RPG táctico cuya lógica de juego resuelve un motor de reglas en
-  Prolog, consumido desde Laravel.
-- **IceFrame Inventory** — un sistema de inventario distribuido con Laravel y Docker.
-- **Huellitas** — una plataforma para gestionar todo el flujo de adopción de mascotas.
+### Menú
 
----
+En cada scroll se revisa qué hay debajo del menú. Sobre una franja azul las letras pasan a blanco y
+sobre fondo claro a azul marino. `data-desde` y `data-hasta` marcan qué parte de cada franja cuenta
+como azul, porque los bordes se funden con el fondo.
+
+### Proyectos apilados
+
+Cada tarjeta usa `position: sticky` con un margen superior un poco mayor que la anterior, así que
+la siguiente sube y la cubre. JavaScript solo calcula cuánto está cubierta cada una para encogerla y
+marcar el proyecto activo en el índice. Si una tarjeta es más alta que la pantalla, se fija cuando
+ya se pudo leer completa.
+
+### Animaciones
+
+| Efecto | Cómo está hecho |
+|---|---|
+| Barras de luz en las franjas azules | `canvas`, que solo se dibuja mientras está en pantalla |
+| Iconos colgantes, cinta de habilidades y líneas | Animaciones de CSS |
+| Texto que se ilumina | Se calcula según la posición del scroll |
+| Aparición de elementos y contadores | `IntersectionObserver` |
+| Inclinación de las insignias | Posición del mouse sobre la tarjeta |
+| Cambio entre páginas | View Transitions, en los navegadores que lo permiten |
+
+Si el sistema pide menos movimiento, el sitio carga sin animaciones y el menú muestra un botón para
+activarlas.
+
+## Ver el sitio en local
+
+Basta con abrir `index.html` en el navegador. Para probarlo como en producción:
+
+```bash
+python -m http.server 8000
+```
+
+y abrir `http://localhost:8000`.
+
+## Cambios frecuentes
+
+- **Actualizar el CV:** reemplazar `docs/CV-Karel-Gonzalez.pdf` con el mismo nombre. La miniatura de
+  la portada es `img/marca/cv.webp`.
+- **Agregar un proyecto:** guardar la captura en `img/proyectos/`, copiar un bloque
+  `<article class="trabajo">` en su materia de `catalogo.html` y subir el número de la carpeta en las
+  dos páginas.
+- **Agregar un certificado:** guardar el PDF en `docs/` y la insignia en `img/insignias/`, sumar un
+  enlace en la barra de `visor.html` y una tarjeta en `index.html`.
+- **Cambiar estilos o scripts:** subir el número de `?v=` en las tres páginas para que los
+  navegadores no usen la versión anterior guardada.
 
 ## Contacto
 
-- GitHub — [karelgonzalezruiz](https://github.com/karelgonzalezruiz)
-- Instagram — [@karel_lgr](https://www.instagram.com/karel_lgr)
-- Correo — karelg2006@gmail.com
+[GitHub](https://github.com/karelgonzalezruiz) · [Instagram](https://www.instagram.com/karel_lgr) · karelg2006@gmail.com
+
+Los iconos de interfaz son de [Lucide](https://lucide.dev) y los de tecnologías, de
+[Simple Icons](https://simpleicons.org) y [Devicon](https://devicon.dev).

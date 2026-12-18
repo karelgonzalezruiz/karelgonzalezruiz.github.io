@@ -1,0 +1,5 @@
+# Archivos ocultos del sistema y de los editores
+.*
+!.gitignore
+
+Thumbs.db
