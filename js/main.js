@@ -54,11 +54,10 @@ if (botonMenu) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") abrirMenu(false); });
 }
 
-/* ---------- Frase que se ilumina palabra por palabra ---------- */
+/* ---------- Frase que se desvanece al pasar el mouse ---------- */
 const frase = uno(".frase");
-let palabras = [];
 
-if (frase && !quieto) {
+if (frase && conMouse && !quieto) {
   const texto = frase.textContent.trim().split(/\s+/);
   frase.textContent = "";
   texto.forEach((palabra, i) => {
@@ -67,15 +66,19 @@ if (frase && !quieto) {
     span.textContent = palabra;
     frase.append(span, i < texto.length - 1 ? " " : "");
   });
-  palabras = todos(".palabra", frase);
-}
+  const palabras = todos(".palabra", frase);
 
-function iluminar() {
-  if (!palabras.length) return;
-  const { top, height } = frase.getBoundingClientRect();
-  const avance = (innerHeight * 0.82 - top) / (height + innerHeight * 0.3);
-  const leidas = Math.round(limitar(avance, 0, 1) * palabras.length);
-  palabras.forEach((palabra, i) => palabra.classList.toggle("leida", i < leidas));
+  frase.addEventListener("pointermove", (e) => {
+    palabras.forEach((palabra) => {
+      const { left, right, top, bottom } = palabra.getBoundingClientRect();
+      const x = Math.max(left - e.clientX, 0, e.clientX - right);
+      const y = Math.max(top - e.clientY, 0, e.clientY - bottom);
+      palabra.classList.toggle("borrada", Math.hypot(x, y) < 70);
+    });
+  });
+  frase.addEventListener("pointerleave", () => {
+    palabras.forEach((palabra) => palabra.classList.remove("borrada"));
+  });
 }
 
 /* ---------- Menú según el fondo y la sección ---------- */
@@ -167,7 +170,6 @@ function alMover() {
     marcarSeccion();
   }
   apilar();
-  iluminar();
 }
 
 function encolar() {
@@ -208,7 +210,7 @@ const observador = new IntersectionObserver((entradas) => {
   });
 }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
 
-todos(".aparece, .fases, [data-contar]").forEach((elemento) => observador.observe(elemento));
+todos(".aparece, [data-contar]").forEach((elemento) => observador.observe(elemento));
 
 /* ---------- Insignias que se inclinan con el mouse ---------- */
 if (conMouse && !quieto) {
@@ -313,34 +315,15 @@ if (visor) {
   const pedido = new URLSearchParams(location.search).get("doc");
   const actual = enlaces.find((enlace) => enlace.dataset.doc === pedido) || enlaces[0];
   const { doc, pdf, titulo } = actual.dataset;
-  const esCv = doc === "cv";
-  const marco = uno("iframe", visor);
-  const imprimir = uno(".imprimir", visor);
+  const documento = uno(".documento", visor);
 
   actual.setAttribute("aria-current", "page");
-  document.title = `${titulo} | Karel González Ruíz`;
+  document.title = `${titulo} | Karel Lázaro González Ruíz`;
   uno("h1", visor).textContent = titulo;
-  uno(".volver", visor).href = esCv ? "index.html#cv" : "index.html#certificaciones";
+  uno(".volver", visor).href = doc === "cv" ? "index.html#cv" : "index.html#certificaciones";
   uno(".descargar", visor).href = pdf;
   uno(".abrir-pdf", visor).href = pdf;
-
-  // Muchos celulares no muestran PDF dentro de una página: ahí se ofrece abrirlo aparte.
-  if (navigator.pdfViewerEnabled === false) {
-    uno(".visor-aviso", visor).hidden = false;
-    imprimir.hidden = true;
-  } else {
-    marco.hidden = false;
-    marco.title = titulo;
-    marco.classList.toggle("apaisado", !esCv);
-    marco.src = `${pdf}#toolbar=0&navpanes=0&view=${esCv ? "FitH" : "Fit"}`;
-  }
-
-  imprimir.addEventListener("click", () => {
-    try {
-      marco.contentWindow.focus();
-      marco.contentWindow.print();
-    } catch {
-      open(pdf, "_blank");
-    }
-  });
+  documento.src = `img/documentos/${doc}.webp`;
+  documento.alt = titulo;
+  documento.classList.toggle("apaisado", doc !== "cv");
 }

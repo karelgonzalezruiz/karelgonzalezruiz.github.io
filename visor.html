@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Documentos | Karel González Ruíz</title>
-    <meta name="description" content="CV y certificados de Karel González Ruíz.">
+    <title>Documentos | Karel Lázaro González Ruíz</title>
+    <meta name="description" content="CV y certificados de Karel Lázaro González Ruíz.">
     <link rel="canonical" href="https://karelgonzalezruiz.github.io/visor.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Documentos | Karel González Ruíz">
-    <meta property="og:description" content="CV y certificados de Karel González Ruíz.">
+    <meta property="og:title" content="Documentos | Karel Lázaro González Ruíz">
+    <meta property="og:description" content="CV y certificados de Karel Lázaro González Ruíz.">
     <meta property="og:url" content="https://karelgonzalezruiz.github.io/visor.html">
     <meta property="og:image" content="https://karelgonzalezruiz.github.io/img/marca/portada.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&amp;display=swap">
-    <link rel="stylesheet" href="css/styles.css?v=20261217a">
+    <link rel="stylesheet" href="css/styles.css?v=20261218a">
     <script>
       (function (raiz) {
         var tema = localStorage.getItem("theme");
@@ -29,9 +29,8 @@
   <body>
     <svg class="oculto" aria-hidden="true">
       <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
-      <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
       <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol>
-      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
     </svg>
 
     <main class="visor">
@@ -46,20 +45,15 @@
           <a href="visor.html?doc=data-engineering" data-doc="data-engineering" data-pdf="docs/AWS-Data-Engineering.pdf" data-titulo="Certificado AWS Data Engineering">Data Engineering</a>
         </nav>
         <div class="botones">
-          <button class="boton-icono imprimir" type="button" aria-label="Imprimir"><svg class="icono" aria-hidden="true"><use href="#i-printer"/></svg></button>
+          <a class="boton boton-borde abrir-pdf" href="docs/CV-Karel-Gonzalez.pdf" target="_blank" rel="noopener">Abrir PDF<span class="boton-flecha"><svg class="icono sube" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a>
           <a class="boton boton-azul descargar" href="docs/CV-Karel-Gonzalez.pdf" download>Descargar<span class="boton-flecha"><svg class="icono baja" aria-hidden="true"><use href="#i-download"/></svg></span></a>
         </div>
       </div>
       <div class="visor-hoja">
-        <iframe title="Documento" hidden></iframe>
-        <div class="visor-aviso" hidden>
-          <h2 class="oculto">Vista previa</h2>
-          <p>Este navegador no muestra documentos PDF dentro de la página.</p>
-          <a class="boton boton-azul abrir-pdf" href="docs/CV-Karel-Gonzalez.pdf">Abrir documento<span class="boton-flecha"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
-        </div>
+        <img class="documento" src="img/documentos/cv.webp" alt="Currículum">
       </div>
     </main>
 
-    <script src="js/main.js?v=20261217a"></script>
+    <script src="js/main.js?v=20261218a"></script>
   </body>
 </html>

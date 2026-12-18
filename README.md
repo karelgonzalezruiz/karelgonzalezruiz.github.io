@@ -1,4 +1,4 @@
-# Portafolio de Karel González Ruíz
+# Portafolio de Karel Lázaro González Ruíz
 
 Sitio personal con mi experiencia, mis proyectos, mis certificaciones y mi CV.
 
@@ -11,17 +11,18 @@ publica los archivos tal como están en la rama `main`.
 
 | Página | Qué muestra |
 |---|---|
-| `index.html` | Presentación, experiencia, cuatro proyectos, logro, certificaciones, carpetas por materia, habilidades, formación y contacto |
+| `index.html` | Presentación, experiencia, cuatro proyectos, concurso, certificaciones, carpetas por materia, habilidades, formación, CV y contacto |
 | `catalogo.html` | Los ocho proyectos, ordenados en cinco materias |
 | `visor.html` | El CV y los cuatro certificados de AWS |
 
 ### Cómo se conectan
 
 - Las carpetas de la portada llevan a su materia dentro del catálogo, por ejemplo
-  `catalogo.html#sistemas-distribuidos`.
+  `catalogo.html#sistemas-distribuidos`. También las tarjetas de proyectos y la lista de formación.
+- El catálogo y el visor tienen un botón para volver al inicio.
 - El visor es una sola página para todos los documentos. El parámetro `doc` indica cuál abrir:
-  `visor.html?doc=cv` o `visor.html?doc=cloud-developing`. Si el navegador no puede mostrar un PDF
-  dentro de la página, ofrece abrirlo aparte.
+  `visor.html?doc=cv` o `visor.html?doc=cloud-developing`. Muestra una imagen del documento, que se
+  ve igual en todos los navegadores y en el celular, con botones para abrir o descargar el PDF.
 
 ## Estructura
 
@@ -35,9 +36,10 @@ publica los archivos tal como están en la rama `main`.
 ├── js/
 │   └── main.js          comportamiento de las tres páginas
 ├── img/
-│   ├── proyectos/       capturas de los proyectos
+│   ├── proyectos/       portadas de los proyectos
+│   ├── documentos/      imagen del CV y de cada certificado
 │   ├── insignias/       insignias de AWS Academy
-│   └── marca/           logo, icono, vista del CV e imagen para compartir
+│   └── marca/           logo, icono e imagen para compartir
 └── docs/                CV y certificados en PDF
 ```
 
@@ -77,7 +79,7 @@ ya se pudo leer completa.
 |---|---|
 | Barras de luz en las franjas azules | `canvas`, que solo se dibuja mientras está en pantalla |
 | Iconos colgantes, cinta de habilidades y líneas | Animaciones de CSS |
-| Texto que se ilumina | Se calcula según la posición del scroll |
+| Texto de presentación que se desvanece | Distancia entre cada palabra y el mouse |
 | Aparición de elementos y contadores | `IntersectionObserver` |
 | Inclinación de las insignias | Posición del mouse sobre la tarjeta |
 | Cambio entre páginas | View Transitions, en los navegadores que lo permiten |
@@ -97,12 +99,13 @@ y abrir `http://localhost:8000`.
 
 ## Cambios frecuentes
 
-- **Actualizar el CV:** reemplazar `docs/CV-Karel-Gonzalez.pdf` con el mismo nombre. La miniatura de
-  la portada es `img/marca/cv.webp`.
-- **Agregar un proyecto:** guardar la captura en `img/proyectos/`, copiar un bloque
-  `<article class="trabajo">` en su materia de `catalogo.html` y subir el número de la carpeta en las
-  dos páginas.
-- **Agregar un certificado:** guardar el PDF en `docs/` y la insignia en `img/insignias/`, sumar un
+- **Actualizar el CV:** reemplazar `docs/CV-Karel-Gonzalez.pdf` y su imagen
+  `img/documentos/cv.webp`, con los mismos nombres.
+- **Agregar un proyecto:** guardar su portada en `img/proyectos/`, copiar un bloque
+  `<article class="trabajo">` en su materia de `catalogo.html` y sumar la portada y el número en la
+  carpeta de las dos páginas. Las carpetas van de más a menos proyectos.
+- **Agregar un certificado:** guardar el PDF en `docs/`, su imagen en `img/documentos/` con el nombre
+  que usará `doc` y la insignia en `img/insignias/`, sumar un
   enlace en la barra de `visor.html` y una tarjeta en `index.html`.
 - **Cambiar estilos o scripts:** subir el número de `?v=` en las tres páginas para que los
   navegadores no usen la versión anterior guardada.
