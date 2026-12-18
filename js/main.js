@@ -323,7 +323,7 @@ if (visor) {
   uno(".volver", visor).href = doc === "cv" ? "index.html#cv" : "index.html#certificaciones";
   uno(".descargar", visor).href = pdf;
   uno(".abrir-pdf", visor).href = pdf;
-  documento.src = `img/documentos/${doc}.webp`;
+  documento.src = documento.getAttribute("src").replace("cv.webp", `${doc}.webp`);
   documento.alt = titulo;
   documento.classList.toggle("apaisado", doc !== "cv");
 }

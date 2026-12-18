@@ -107,7 +107,7 @@ y abrir `http://localhost:8000`.
 - **Agregar un certificado:** guardar el PDF en `docs/`, su imagen en `img/documentos/` con el nombre
   que usará `doc` y la insignia en `img/insignias/`, sumar un
   enlace en la barra de `visor.html` y una tarjeta en `index.html`.
-- **Cambiar estilos o scripts:** subir el número de `?v=` en las tres páginas para que los
+- **Cambiar estilos, scripts o imágenes:** subir el número de `?v=` en las tres páginas para que los
   navegadores no usen la versión anterior guardada.
 
 ## Contacto
